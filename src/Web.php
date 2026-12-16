@@ -59,7 +59,7 @@ final class Web
     public static function subscribe(): void
     {
         if (strtoupper((string) Params::getServerParam('REQUEST_METHOD')) !== 'POST') {
-            osc_redirect_to(osc_base_url());
+            osc_redirect_to(self::homeUrl());
 
             return;
         }
@@ -76,7 +76,8 @@ final class Web
             Plugin::now(),
             static fn (string $email, string $token): bool => Mails::confirm($email, $token)
         );
-        osc_redirect_to(self::back((string) Params::getServerParam('HTTP_REFERER'), (string) osc_base_url(), $status));
+        $referer = (string) Params::getServerParam('HTTP_REFERER');
+        osc_redirect_to(self::back($referer, (string) osc_base_url(), $status, self::homeUrl()));
     }
 
     /** GET shop-emails/confirm?token=: confirm the address and say so. */
@@ -115,9 +116,9 @@ final class Web
      * The page to go back to: the referring page when it is on this site, else the home page,
      * with `newsletter=<status>` in its query.
      */
-    public static function back(string $referer, string $base, string $status): string
+    public static function back(string $referer, string $base, string $status, ?string $home = null): string
     {
-        $url = Plugin::under($referer, $base) ? $referer : $base;
+        $url = Plugin::under($referer, $base) ? $referer : ($home ?? $base);
         $url = (string) preg_replace('/#.*$/s', '', $url);
         $q   = strpos($url, '?');
         $out = array();
@@ -140,5 +141,15 @@ final class Web
             'heading' => $heading,
             'title'   => $heading . ' - ' . osc_page_title(),
         ));
+    }
+
+    public static function homeUrl(): string
+    {
+        return function_exists('osc_home_url') ? osc_home_url() : osc_base_url();
+    }
+
+    public static function languageField(): string
+    {
+        return function_exists('osc_language_field') ? osc_language_field() : '';
     }
 }

@@ -23,6 +23,8 @@ harness_section('back to the page');
 pin('the referring page gets the status', 'https://shop.example/?newsletter=sent', Web::back('https://shop.example/', $base, 'sent'));
 pin('its query is kept, an old status replaced, the fragment dropped', 'https://shop.example/search?q=tea&newsletter=wait',
     Web::back('https://shop.example/search?q=tea&newsletter=sent#news', $base, 'wait'));
+pin('a foreign referer returns to the current language', 'https://shop.example/es/?newsletter=sent',
+    Web::back('https://other.example/', $base, 'sent', $base . 'es/'));
 pin('no referer goes home', 'https://shop.example/?newsletter=invalid', Web::back('', $base, 'invalid'));
 foreach (array(
     'another site'          => 'https://evil.example/',

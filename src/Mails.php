@@ -91,7 +91,7 @@ final class Mails
     {
         $url = trim((string) Plugin::setting('cart_url'));
 
-        return $url !== '' && Plugin::sameSite($url) ? $url : (string) osc_base_url() . '#cart';
+        return $url !== '' && Plugin::sameSite($url) ? $url : (string) Web::homeUrl() . '#cart';
     }
 
     /** Plain text as escaped HTML paragraphs: a blank line starts a paragraph, a line break stays. */

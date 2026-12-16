@@ -19,4 +19,4 @@ if (Web::$state === 'confirmed') { ?>
 <?php } else { ?>
     <p><?php echo osc_esc_html(__('The link has expired or is not complete. Sign up again and use the newest mail we send.', 'shop-emails')); ?></p>
 <?php } ?>
-<p><a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php echo osc_esc_html(__('Back to the shop', 'shop-emails')); ?></a></p>
+<p><a href="<?php echo osc_esc_html(Web::homeUrl()); ?>"><?php echo osc_esc_html(__('Back to the shop', 'shop-emails')); ?></a></p>
