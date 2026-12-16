@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+### Changed
+- Links and forms keep the visitor's language on Shopclass 7.3 and later.
+
 ## 0.1.3
 
 ### Changed
