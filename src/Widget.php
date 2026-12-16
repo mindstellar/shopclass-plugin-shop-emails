@@ -62,6 +62,7 @@ final class Widget
             . '<h3 class="shop-emails-title">' . osc_esc_html($heading) . '</h3>'
             . ($answer !== '' ? '<p class="shop-emails-answer" role="status">' . osc_esc_html($answer) . '</p>' : '')
             . '<form method="post" action="' . osc_esc_html(Web::formAction('')) . '">'
+            . Web::languageField()
             . '<label>' . osc_esc_html($label) . ' '
             . '<input type="email" name="email" maxlength="191" required autocomplete="email"></label> '
             . '<span style="position:absolute;left:-9999px" aria-hidden="true">'
