@@ -50,6 +50,12 @@ if (!function_exists('osc_route_url')) {
         return WEB_PATH . $id . ($args === array() ? '' : '?' . http_build_query($args));
     }
 }
+if (!function_exists('osc_home_url')) {
+    function osc_home_url($locale = '')
+    {
+        return WEB_PATH;
+    }
+}
 if (!function_exists('osc_mailBeauty')) {
     function osc_mailBeauty($text, $params)
     {
